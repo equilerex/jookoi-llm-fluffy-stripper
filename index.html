@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluff Stripper</title>
+</head>
+<body>
+<h1>Fluff Stripper</h1>
+
+<section class="step">
+  <h2>1. What are you pasting?</h2>
+  <div class="modes" id="modes" role="group" aria-label="Input type"></div>
+  <p class="hint" id="modeHint"></p>
+</section>
+
+<section class="step">
+  <h2>2. Settings for this type</h2>
+  <div class="options" id="modeOptions">
+    <label data-opt="keepInfo"><input type="checkbox" id="keepInfo"> keep info/debug lines too</label>
+    <label data-opt="jsonArrays">long lists
+      <select id="jsonArrays"><option value="sample">show a few examples</option><option value="table">keep all rows, as a compact table</option></select>
+    </label>
+    <label data-opt="sample">examples per list <input type="number" id="sample" value="1" min="1" max="20"></label>
+    <label data-opt="textOnly"><input type="checkbox" id="textOnly"> text only (no tags)</label>
+    <label data-opt="keepClass"><input type="checkbox" id="keepClass"> keep CSS classes</label>
+    <label data-opt="mainOnly" title="Drops everything outside &lt;main&gt;/&lt;article&gt; and removes nav, footer and sidebars"><input type="checkbox" id="mainOnly"> main content only</label>
+    <label data-opt="smartRename" title="Renames mangled variable names with Wakaru, fetched from jsDelivr when used"><input type="checkbox" id="smartRename"> rename mangled names (needs internet)</label>
+    <label data-opt="maxLen" title="Longer lines and strings are shortened">shorten lines/text over <input type="number" id="maxLen" value="200" min="20" max="5000"> chars</label>
+  </div>
+  <div class="options always">
+    <span class="tag">Always applied</span>
+    <label title="Replace API keys, tokens, cookies and emails with a placeholder before anything else happens"><input type="checkbox" id="redact" checked> hide secrets</label>
+    <label title="Lines, rows or hunks containing these words are never removed (comma separated)">always keep lines containing <input type="text" id="pins" placeholder="checkout, userId"></label>
+    <label title="Shrinks the result further until it fits. Empty means no limit">max size in tokens <input type="number" id="budget" min="50" step="50" placeholder="no limit"></label>
+  </div>
+</section>
+
+<main class="grid">
+  <div class="pane">
+    <div class="pane-head">
+      <strong>Paste here</strong>
+      <span id="inStats"></span>
+      <button class="btn primary" id="clipMin" title="Takes what is on your clipboard, cleans and minifies it, and puts the result back on the clipboard">Clean my clipboard</button>
+    </div>
+    <div class="editor" id="inputHost"></div>
+  </div>
+  <div class="pane">
+    <div class="pane-head">
+      <strong>Result</strong>
+      <span class="stats" id="outStats"></span>
+      <span class="actions">
+        <span class="seg" title="Readable keeps indentation. Minified is the smallest version for an LLM">
+          <button class="btn" id="viewReadable" aria-pressed="true">Readable</button><button class="btn" id="viewMin" aria-pressed="false">Minified</button>
+        </span>
+        <button class="btn" id="copy">Copy</button>
+        <button class="btn" id="copyMin">Copy minified</button>
+      </span>
+    </div>
+    <div class="editor" id="outputHost"></div>
+    <div class="notes" id="notes"></div>
+  </div>
+</main>
+
+<details class="diff" id="diffPanel">
+  <summary>Compare two texts (diff)</summary>
+  <div class="diff-actions">
+    <button class="btn" id="diffUse">Compare paste vs result</button>
+    <button class="btn" id="diffClear">Clear</button>
+    <span class="hint">Paste into either side. Differences are highlighted in lines and words.</span>
+  </div>
+  <div id="diffHost"></div>
+</details>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

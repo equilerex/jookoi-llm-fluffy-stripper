@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-label="Fluff Stripper: paste the mess, get the point">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .title { font: 800 76px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #fff; }
+    .tag   { font: 400 28px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #ffffffd9; }
+    .noise { fill: #ffffff2e; }
+    .keep  { fill: #ffffff; }
+    .glow  { animation: pulse 7s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .5; } }
+    @media (prefers-reduced-motion: reduce) { .glow { animation: none; } }
+  </style>
+  <rect width="1200" height="280" rx="24" fill="url(#bg)"/>
+  <circle class="glow" cx="1080" cy="40" r="170" fill="#ffffff1a"/>
+
+  <text x="64" y="132" class="title">Fluff Stripper</text>
+  <text x="68" y="186" class="tag">Paste the mess. Get the point.</text>
+
+  <!-- a wall of noisy lines, with the few that matter kept bright -->
+  <g transform="translate(790 52)">
+    <rect class="noise" x="0" y="0"   width="300" height="12" rx="6"/>
+    <rect class="noise" x="0" y="26"  width="240" height="12" rx="6"/>
+    <rect class="noise" x="0" y="52"  width="330" height="12" rx="6"/>
+    <rect class="keep"  x="0" y="78"  width="280" height="14" rx="7"/>
+    <rect class="noise" x="0" y="106" width="310" height="12" rx="6"/>
+    <rect class="noise" x="0" y="132" width="220" height="12" rx="6"/>
+    <rect class="noise" x="0" y="158" width="340" height="12" rx="6"/>
+    <rect class="keep"  x="0" y="184" width="190" height="14" rx="7"/>
+    <rect class="noise" x="0" y="212" width="290" height="12" rx="6"/>
+  </g>
+</svg>
