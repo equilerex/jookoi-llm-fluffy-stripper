@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { startApp } from '../src/app';
-import { countOf, sizeChange } from '../src/ui/report-line';
+import { countOf, sizeChange } from '../src/engine';
 
 /** The page as a user meets it: index.html, the panels and the engine together. */
 

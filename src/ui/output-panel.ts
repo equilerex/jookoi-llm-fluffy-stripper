@@ -1,5 +1,8 @@
 import {
   hideSecretsIn,
+  LEVELS,
+  reportParts,
+  shortLabel,
   type CleanResult,
   type Controls,
   type Level,
@@ -10,20 +13,13 @@ import { byId, createSegments, flash, shortcut } from './dom';
 import { createEditor } from './editor';
 import { createFineTune, type FineTuneActions } from './fine-tune';
 import { createRemovedView } from './removed-view';
-import { reportParts } from './report-line';
-import { shortLabel } from './source-panel';
+import { renderReport } from './report-line';
 
 export interface OutputActions extends FineTuneActions {
   chooseOutput(output: OutputId): void;
   chooseLevel(level: Level): void;
   loadSample(): void;
 }
-
-const LEVELS: { id: Level; label: string }[] = [
-  { id: 'light', label: 'Light' },
-  { id: 'normal', label: 'Normal' },
-  { id: 'hard', label: 'Hard' },
-];
 
 export interface OutputPanel {
   /** The choices. Drawn at once, before the text is cleaned. */
@@ -129,7 +125,7 @@ export function createOutputPanel(actions: OutputActions): OutputPanel {
         case 'done': {
           const source = session.hideSecrets ? hideSecretsIn(session.text) : session.text;
           shown = { source, text: result.text };
-          report.replaceChildren(...reportParts(session.text, result, session.tokenLimit));
+          renderReport(report, reportParts(session.text, result, session.tokenLimit));
           const at = LEVELS.findIndex(({ id }) => id === controls?.level?.value);
           const next = result.unchanged && at >= 0 ? LEVELS[at + 1] : undefined;
           suggestedLevel = next?.id ?? null;

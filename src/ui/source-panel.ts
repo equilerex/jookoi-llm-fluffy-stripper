@@ -1,6 +1,9 @@
 import {
+  autoLabel,
   estimateTokens,
+  shortLabel,
   SOURCE_TYPES,
+  wrongTypeNotice,
   type CleanResult,
   type Detection,
   type Session,
@@ -12,18 +15,6 @@ import { createEditor, type Editor } from './editor';
 export interface SourceActions {
   changeText(text: string): void;
   chooseType(type: SourceTypeId | 'auto'): void;
-}
-
-const LABELS = new Map(SOURCE_TYPES.map((type) => [type.id, type.label]));
-
-/** `Config (YAML, TOML, INI)` gives `Config`. */
-export const shortLabel = (id: SourceTypeId): string =>
-  (LABELS.get(id) ?? id).replace(/ [(/].*$/, '');
-
-export function autoLabel(detection: Detection | null): string {
-  if (!detection) return 'Auto';
-  if (detection.source !== 'mixed') return 'Auto: ' + shortLabel(detection.source);
-  return 'Auto: Mixed (' + (detection.parts ?? []).map(shortLabel).join(', ') + ')';
 }
 
 export interface SourcePanel {
@@ -99,13 +90,9 @@ export function createSourcePanel(actions: SourceActions): SourcePanel {
       const wrong = result?.status === 'wrong-type' ? result : null;
       byId('wrongType').hidden = !wrong;
       if (wrong) {
-        const found = wrong.detection.source;
-        const chosen = shortLabel(wrong.source);
-        const known = found !== 'mixed' && found !== 'text' && found !== wrong.source;
-        byId('wrongTypeText').textContent = known
-          ? `This looks like ${shortLabel(found)}, not ${chosen}.`
-          : `This cannot be read as ${chosen}.`;
-        byId('fixType').textContent = known ? 'Use ' + shortLabel(found) : 'Use Auto';
+        const { message, fix } = wrongTypeNotice(wrong);
+        byId('wrongTypeText').textContent = message;
+        byId('fixType').textContent = fix;
       }
     },
   };

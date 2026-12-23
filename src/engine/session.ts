@@ -8,7 +8,7 @@ import type {
   SourceSettings,
   SourceTypeId,
 } from './contract';
-import { sourceType } from './sources/registry';
+import { SOURCE_TYPES, sourceType } from './sources/registry';
 import type { SettingDefinition } from './sources/source-type';
 
 /**
@@ -42,6 +42,39 @@ type ActiveType = Detection['source'];
 const DEFAULT_LEVEL: Level = 'normal';
 /** Below this share of common text, a change counts as a new paste. */
 const SAME_TEXT_SHARE = 0.2;
+
+export const LEVELS: { id: Level; label: string }[] = [
+  { id: 'light', label: 'Light' },
+  { id: 'normal', label: 'Normal' },
+  { id: 'hard', label: 'Hard' },
+];
+
+interface StoredPreference {
+  output?: unknown;
+  level?: unknown;
+}
+
+/** Reads stored preferences. An earlier version may have written them, so every value is checked. */
+export function parsePreferences(json: string | null): RememberedPreferences {
+  let stored: Partial<Record<string, StoredPreference>> | null = null;
+  try {
+    stored = JSON.parse(json ?? '{}') as typeof stored;
+  } catch {
+    /* damaged: start with the defaults */
+  }
+  const preferences: RememberedPreferences = {};
+  for (const type of SOURCE_TYPES) {
+    const { output, level }: StoredPreference = stored?.[type.id] ?? {};
+    const knownOutput = type.outputs.find((definition) => definition.id === output)?.id;
+    const knownLevel = LEVELS.find(({ id }) => id === level)?.id;
+    if (!knownOutput && !knownLevel) continue;
+    preferences[type.id] = {
+      ...(knownOutput ? { output: knownOutput } : {}),
+      ...(knownLevel ? { level: knownLevel } : {}),
+    };
+  }
+  return preferences;
+}
 
 export function createSession(preferences: RememberedPreferences = {}): Session {
   return {
