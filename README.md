@@ -43,18 +43,28 @@ Failed to load resource: 404
 
 ## What it cleans
 
-| Paste this | You get |
+| Paste this | Get |
 |---|---|
-| **Console or error logs** | Errors, warnings and stack traces. Repeats merged into `(×N)`, library frames collapsed |
-| **Test results** | Failures with details and the totals. Passing tests dropped |
-| **JSON** | A few examples per long list, plus error and odd rows. Or every row as a compact table |
-| **HTML** | No scripts, styles, hidden elements or noisy attributes. Repeated rows collapsed |
-| **A pile of framework errors** | The likely root cause first, the follow-on errors after (Angular, React, Vue) |
+| **HTML** | HTML, Markdown or plain text, without scripts, styles, hidden elements and noisy attributes |
+| **Markdown** | Markdown or plain text, without comments, badges and table padding |
+| **Console or error logs** | A clean log, or the likely root cause first (Angular, React, Vue) |
+| **Test results** | Failures with details, and the totals |
+| **JSON** | JSON with a few examples per long list, or a compact table |
+| **Code** | An outline with signatures, or formatted and unpacked if it was minified |
+| **Git diff, search results, YAML/TOML/INI, CSV, plain text** | The same thing, shorter |
 | **Anything with a shape** | TypeScript interfaces from JSON, YAML, XML, CSV, or Python, Go, Java, SQL and more |
-| **Minified or obfuscated JS** | Formatted, unpacked and (optionally) renamed so you can read it |
-| **grep results, git diffs, YAML, CSV, prose, code** | The same idea: keep the signal, summarise the rest |
 
-Not sure what you have? **Auto-detect** splits a mixed paste and cleans each part with the right tool.
+The type is detected. A paste that mixes logs, JSON and code is split, and each part is cleaned as its own type. If the guess is wrong, pick the type yourself.
+
+## How much it removes
+
+| Level | Rule |
+|---|---|
+| **Light** | Only noise goes, such as scripts, timestamps and blank lines. No content is lost |
+| **Normal** | Light, plus repeats and routine lines are collapsed. What was cut leaves a marker with a count |
+| **Hard** | Normal, plus less important content goes |
+
+Prose and small diffs barely shrink at Normal, because every different sentence and changed line stays. Use Hard for those. The line under the control says what a level does for the current type.
 
 ## Quick start
 
@@ -62,20 +72,19 @@ Not sure what you have? **Auto-detect** splits a mixed paste and cleans each par
 npm install
 npm run dev        # open the localhost URL
 npm run build      # one self-contained dist/index.html, opens with a double-click
+npm test
 ```
 
-Paste on the left, copy from the right. **Clean my clipboard** does it in one click: it reads your clipboard, cleans it, and puts the result back.
+Paste on the left, copy from the right.
 
 ## Extras
 
-- **Hides secrets** (API keys, tokens, cookies, emails) before anything else happens
-- **Always keep** lines that contain words you choose
-- **Token budget** that tightens the result until it fits
-- **Readable or minified** output, and a side-by-side diff of paste vs result
+- **Show removed** marks everything that was cut
+- **Fine-tune** hides secrets (API keys, tokens, cookies, emails, on by default), always keeps text with words you choose, and fits the result within a token limit
 
 > [!NOTE]
-> Everything runs locally and nothing is uploaded. The one exception is *Format / deobfuscate code*, which fetches its unpacker from a CDN when it needs it.
+> Everything runs locally and nothing is uploaded. The one exception: the *Formatted* output of packed code downloads an unpacker from a CDN. Your text is not sent.
 
 ## Status
 
-Early. The cleaners are heuristics tuned on sample data, so check the result before trusting it, and expect rough edges on unusual formats. Found one? Paste it into a test in `test/` and fix away.
+Early. The cleaners are heuristics tuned on sample data, so check the result before trusting it, and expect rough edges on unusual formats. Found one? Add the paste to `test/samples/` as `<type>-<what>.<ext>`, the tests pick it up.

@@ -1,23 +1,32 @@
-import { EditorView, lineNumbers } from '@codemirror/view';
-import { EditorState } from '@codemirror/state';
+import { EditorState, type Extension } from '@codemirror/state';
+import { EditorView, lineNumbers, placeholder } from '@codemirror/view';
 import { minimalSetup } from 'codemirror';
 
 /** Colours come from the page's CSS variables, so dark mode needs no second theme. */
-export const pageTheme = EditorView.theme({
-  '&': { backgroundColor: 'var(--panel)', color: 'var(--text)' },
-  '.cm-content': { caretColor: 'var(--text)', fontFamily: 'ui-monospace, Consolas, monospace', fontSize: '12px' },
-  '.cm-gutters': { backgroundColor: 'var(--panel)', color: 'var(--muted)', border: 'none' },
+export const pageTheme: Extension = EditorView.theme({
+  '&': { backgroundColor: 'transparent', color: 'var(--text)', height: '100%' },
+  '.cm-content': {
+    caretColor: 'var(--text)',
+    fontFamily: 'ui-monospace, Consolas, monospace',
+    fontSize: '13px',
+  },
+  '.cm-gutters': { backgroundColor: 'transparent', color: 'var(--muted)', border: 'none' },
   '.cm-scroller': { overflow: 'auto' },
+  '.cm-placeholder': { color: 'var(--muted)' },
   '&.cm-focused': { outline: 'none' },
 });
 
 export interface Editor {
-  get(): string;
   set(value: string): void;
   focus(): void;
+  selectAll(): void;
 }
 
-export function createEditor(parent: HTMLElement, options: { readOnly?: boolean; onChange?: () => void }): Editor {
+export function createEditor(
+  parent: HTMLElement,
+  options: { label: string; hint?: string; onChange?: (text: string) => void },
+): Editor {
+  const { label, hint, onChange } = options;
   const view = new EditorView({
     parent,
     state: EditorState.create({
@@ -26,14 +35,29 @@ export function createEditor(parent: HTMLElement, options: { readOnly?: boolean;
         minimalSetup,
         lineNumbers(),
         pageTheme,
-        EditorState.readOnly.of(!!options.readOnly),
-        EditorView.updateListener.of((u) => { if (u.docChanged && options.onChange) options.onChange(); }),
+        EditorView.lineWrapping,
+        EditorView.contentAttributes.of({ 'aria-label': label }),
+        hint ? placeholder(hint) : [],
+        onChange ? [] : EditorState.readOnly.of(true),
+        EditorView.updateListener.of((update) => {
+          if (update.docChanged) onChange?.(update.state.doc.toString());
+        }),
       ],
     }),
   });
   return {
-    get: () => view.state.doc.toString(),
-    set: (value) => view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: value } }),
+    set(value) {
+      if (value === view.state.doc.toString()) return;
+      view.dispatch({
+        changes: { from: 0, to: view.state.doc.length, insert: value },
+        selection: { anchor: 0 },
+        scrollIntoView: true,
+      });
+    },
     focus: () => view.focus(),
+    selectAll() {
+      view.focus();
+      view.dispatch({ selection: { anchor: 0, head: view.state.doc.length } });
+    },
   };
 }

@@ -1,0 +1,5 @@
+ERROR NullInjectorError: R3InjectorError(Standalone[AppComponent])[ProductsService -> HttpClient -> HttpClient]: NullInjectorError: No provider for HttpClient!
+    at NullInjector.get (http://localhost:4200/vendor.js:1:1)
+ERROR TypeError: Cannot read properties of undefined (reading 'map')
+    at ProductListComponent.render (http://localhost:4200/src/app/product-list.component.ts:30:12)
+Failed to load resource: the server responded with a status of 404 ()

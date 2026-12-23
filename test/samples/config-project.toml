@@ -1,0 +1,8 @@
+# build
+[package]
+name = "shop"
+version = "1.0.0"
+
+[dependencies]
+serde = "1"
+tokio = "1"

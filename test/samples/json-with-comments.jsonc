@@ -1,0 +1,9 @@
+/* compiler */
+{
+  // strict on purpose
+  "compilerOptions": {
+    "strict": true, /* yes */
+    "baseUrl": "http://x//y",
+  },
+  "files": ["a.ts", "b.ts",],
+}

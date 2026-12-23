@@ -1,0 +1,58 @@
+diff --git a/src/search.ts b/src/search.ts
+index 272deed..2cb885f 100644
+--- a/src/search.ts
++++ b/src/search.ts
+@@ -5,7 +5,12 @@ import { matchesAnyPin, splitLines, truncate } from '../core/util';
+ 
+ export const SEARCH_LINE = /^([^\s:<>=]+):(\d+)[:-](.*)$/;
+ 
+-interface Match { line: number; text: string; raw: string; score: number }
++interface Match {
++  line: number;
++  text: string;
++  raw: string;
++  score: number;
++}
+ 
+ /** grep/ripgrep output: cap matches per file, rank by error words and pins, keep first and last. */
+ export function cleanSearch(text: string, options: Options): string {
+@@ -14,14 +19,23 @@ export function cleanSearch(text: string, options: Options): string {
+   for (const raw of splitLines(text)) {
+     if (!raw.trim()) continue;
+     const m = SEARCH_LINE.exec(raw);
+-    if (!m) { passthrough.push(raw); continue; }
+-    const content = m[3];
++    if (!m) {
++      passthrough.push(raw);
++      continue;
++    }
++    const content = m[3] ?? '';
++    const file = m[1] ?? '';
+     let score = 0;
+     if (ERROR_RX.test(content)) score += 0.5;
+     if (matchesAnyPin(content, options.pins)) score += 0.8;
+-    const list = files.get(m[1]) ?? [];
+-    list.push({ line: Number(m[2]), text: content, raw: m[1] + ':' + m[2] + ':' + truncate(content, options.maxLen), score: Math.min(1, score) });
+-    files.set(m[1], list);
++    const list = files.get(file) ?? [];
++    list.push({
++      line: Number(m[2]),
++      text: content,
++      raw: file + ':' + m[2] + ':' + truncate(content, options.maxLen),
++      score: Math.min(1, score),
++    });
++    files.set(file, list);
+   }
+   if (!files.size) return text;
+ 
+@@ -38,7 +52,9 @@ export function cleanSearch(text: string, options: Options): string {
+     const room = Math.max(0, Math.min(perFile, budget - total));
+     const pinned = matches.filter((m) => m.score >= 0.8);
+     const chosen = new Set<Match>(pinned);
+-    const take = (m: Match | undefined) => { if (m && chosen.size < Math.max(room, pinned.length)) chosen.add(m); };
++    const take = (m: Match | undefined) => {
++      if (m && chosen.size < Math.max(room, pinned.length)) chosen.add(m);
++    };
+     take(matches[0]);
+     if (matches.length > 1) take(matches[matches.length - 1]);
+     [...matches].sort((a, b) => b.score - a.score || a.line - b.line).forEach(take);

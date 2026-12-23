@@ -1,0 +1,1 @@
+The import ran twice last night. The second run took longer than the first one. Nobody noticed until the morning report came in. We compared both files and they were the same. The banner stayed on the page after the job was done. Support told two customers to reload. The team wants a clear message when a job ends. It should also say how many rows were skipped.

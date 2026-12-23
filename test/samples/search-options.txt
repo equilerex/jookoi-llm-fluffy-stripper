@@ -1,0 +1,51 @@
+src/engine/compressors/code.ts:79:async function jsSkeleton(text: string, options: Options): Promise<string> {
+src/engine/compressors/code.ts:87:  collectBodies(ast.program, text, ranges, Math.max(2, Math.round(MAX_BODY_LINES * options.bias)));
+src/engine/compressors/code.ts:95:function pythonSkeleton(text: string, options: Options): string {
+src/engine/compressors/code.ts:97:  const limit = Math.max(2, Math.round(MAX_BODY_LINES * options.bias));
+src/engine/compressors/code.ts:133:export async function codeSkeleton(text: string, options: Options): Promise<string> {
+src/engine/compressors/code.ts:135:    return pythonSkeleton(text, options);
+src/engine/compressors/code.ts:137:    return await jsSkeleton(text, options);
+src/engine/compressors/config.ts:30:export function cleanConfig(text: string, options: Options): string {
+src/engine/compressors/config.ts:46:  return options.compact ? folded.replace(/^[ \t]+/gm, '') : folded;
+src/engine/compressors/diff.ts:90:export function cleanDiff(text: string, options: Options): string {
+src/engine/compressors/diff.ts:93:  const maxFiles = Math.max(3, Math.round(20 * options.bias));
+src/engine/compressors/diff.ts:94:  const maxHunks = Math.max(2, Math.round(10 * options.bias));
+src/engine/compressors/diff.ts:95:  const context = options.bias < 0.7 ? 1 : 2;
+src/engine/compressors/diff.ts:112:      h.score = scoreHunk(h, options.pins);
+src/engine/compressors/errors.ts:222:export function findRootCause(text: string, options: Options): string | null {
+src/engine/compressors/errors.ts:260:  describe(root, options.compact).forEach((l) => out.push('  ' + l));
+src/engine/compressors/json.ts:280:export function trimJsonValue(value: unknown, options: Options): string {
+src/engine/compressors/json.ts:282:    sample: options.sample,
+src/engine/compressors/json.ts:283:    maxLen: options.maxLen,
+src/engine/compressors/json.ts:286:    compact: options.compact,
+src/engine/compressors/json.ts:287:    jsonArrays: options.jsonArrays,
+src/engine/compressors/json.ts:288:    pins: options.pins,
+src/engine/compressors/json.ts:289:    bias: options.bias,
+src/engine/compressors/json.ts:293:export function trimJson(text: string, options: Options): string {
+src/engine/compressors/json.ts:294:  return trimJsonValue(parseLoose(text), options);
+src/engine/compressors/logs.ts:137:export function cleanLogs(text: string, options: Options, tests = false): string {
+src/engine/compressors/logs.ts:138:  const bias = options.bias;
+src/engine/compressors/logs.ts:147:    truncate(l.replace(RX.timestamp, '').replace(RX.chromeVm, ''), options.maxLen);
+src/engine/compressors/logs.ts:152:    if (matchesAnyPin(l, options.pins)) return 'error';
+src/engine/compressors/logs.ts:159:  const keepAllInfo = options.keepInfo || !hasSignal;
+src/engine/compressors/logs.ts:182:      pinned: matchesAnyPin(lines[i]!, options.pins),
+src/engine/compressors/logs.ts:271:      if (run.length <= 8) rendered.push(...run.map((f) => truncate(f, options.maxLen * 2)));
+src/engine/compressors/logs.ts:277:            rendered.push(truncate(f, options.maxLen * 2));
+src/engine/compressors/logs.ts:309:  const body = options.compact ? out.map((l) => l.replace(/^\s+/, '')) : out;
+src/engine/compressors/markdown.ts:14:function cleanProse(lines: string[], options: Options): string[] {
+src/engine/compressors/markdown.ts:17:  if (comments) options.report?.('comment', comments);
+src/engine/compressors/markdown.ts:24:export function cleanMarkdown(text: string, options: Options): string {
+src/engine/compressors/markdown.ts:29:    out.push(...cleanProse(prose, options));
+src/engine/compressors/search.ts:16:export function cleanSearch(text: string, options: Options): string {
+src/engine/compressors/search.ts:30:    if (matchesAnyPin(content, options.pins)) score += 0.8;
+src/engine/compressors/search.ts:35:      raw: file + ':' + m[2] + ':' + truncate(content, options.maxLen),
+src/engine/compressors/search.ts:43:  const maxFiles = Math.max(3, Math.round(15 * options.bias));
+src/engine/compressors/search.ts:46:  const budget = computeOptimalK(all, options.bias, 5, 30);
+src/engine/compressors/search.ts:47:  const perFile = Math.max(2, Math.round(5 * options.bias));
+src/engine/compressors/tabular.ts:122:export function cleanTabular(text: string, options: Options): string {
+src/engine/compressors/tabular.ts:129:  if (options.jsonArrays === 'table') {
+src/engine/compressors/tabular.ts:135:  const keep = Math.max(2, Math.round(3 * options.bias));
+src/engine/compressors/tabular.ts:141:    if (options.pins.length && options.pins.some((p) => r.join(' ').toLowerCase().includes(p)))
+src/engine/compressors/text.ts:62:export function cleanText(text: string, options: Options): string {
+src/engine/compressors/text.ts:72:  const query = options.pins.flatMap(tokenize);
+src/engine/compressors/text.ts:87:  const targetChars = segments.join('\n').length * Math.min(1, Math.max(0.05, 0.5 * options.bias));

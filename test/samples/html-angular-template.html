@@ -1,0 +1,177 @@
+<h1 class="strip-tool__title">LLM cleanup</h1>
+<p class="strip-tool__lede">
+  Paste logs, JSON, HTML or code. Get the part an LLM needs. The text stays in this browser.
+</p>
+
+<div class="strip-tool__modes" role="group" aria-label="Input type">
+  @for (m of modes; track m.id) {
+    <joo-hardware-key size="sm" [pressed]="modeId() === m.id" (press)="selectMode(m.id)">
+      <joo-status-light [color]="modeId() === m.id ? 'cyan' : 'off'" [on]="modeId() === m.id" />
+      {{ m.label }}
+    </joo-hardware-key>
+  }
+</div>
+<p class="strip-tool__hint">{{ mode().hint }}</p>
+
+<div class="strip-tool__settings">
+  @if (showsSetting('keepInfo')) {
+    <joo-stompbox-toggle [(on)]="keepInfo">keep info/debug lines</joo-stompbox-toggle>
+  }
+  @if (showsSetting('jsonArrays')) {
+    <div class="strip-tool__field">
+      <span>long lists</span>
+      <joo-chrome-select
+        ariaLabel="Long lists"
+        [options]="jsonArrayOptions"
+        [value]="jsonArrays()"
+        (valueChange)="onJsonArrays($event)"
+      />
+    </div>
+  }
+  @if (showsSetting('sample')) {
+    <label
+      >examples per list
+      <input type="number" min="1" max="20" [value]="sample()" (input)="onNumber(sample, $event)" />
+    </label>
+  }
+  @if (showsSetting('textOnly')) {
+    <joo-stompbox-toggle [(on)]="textOnly">text only (no tags)</joo-stompbox-toggle>
+  }
+  @if (showsSetting('keepClass')) {
+    <joo-stompbox-toggle [(on)]="keepClass">keep CSS classes</joo-stompbox-toggle>
+  }
+  @if (showsSetting('mainOnly')) {
+    <joo-stompbox-toggle
+      [(on)]="mainOnly"
+      title="Drops everything outside main/article and removes nav, footer and sidebars"
+      >main content only</joo-stompbox-toggle
+    >
+  }
+  @if (showsSetting('smartRename')) {
+    <joo-stompbox-toggle
+      [(on)]="smartRename"
+      title="Renames mangled variable names with Wakaru, fetched from jsDelivr when used"
+      >rename mangled names (needs internet)</joo-stompbox-toggle
+    >
+  }
+  @if (showsSetting('maxLen')) {
+    <label title="Longer lines and strings are shortened"
+      >shorten over
+      <input
+        type="number"
+        min="20"
+        max="5000"
+        [value]="maxLen()"
+        (input)="onNumber(maxLen, $event)"
+      />
+      chars</label
+    >
+  }
+</div>
+<div class="strip-tool__settings strip-tool__settings--always">
+  <joo-stompbox-toggle [(on)]="redact">hide API keys and secrets</joo-stompbox-toggle>
+  <label title="Comma separated. Lines containing these terms are always kept"
+    >always keep
+    <input
+      type="text"
+      placeholder="orderId, userId"
+      [value]="pins()"
+      (input)="onText(pins, $event)"
+    />
+  </label>
+  <label title="0 means no limit"
+    >token limit
+    <input type="number" min="0" step="50" [value]="budget()" (input)="onNumber(budget, $event)" />
+  </label>
+</div>
+
+<div class="strip-tool__phone-toggle">
+  <joo-hardware-key size="sm" [pressed]="pane() === 'input'" (press)="pane.set('input')">
+    <joo-status-light [color]="pane() === 'input' ? 'cyan' : 'off'" [on]="pane() === 'input'" />
+    Paste
+  </joo-hardware-key>
+  <joo-hardware-key size="sm" [pressed]="pane() === 'result'" (press)="pane.set('result')">
+    <joo-status-light [color]="pane() === 'result' ? 'cyan' : 'off'" [on]="pane() === 'result'" />
+    Result
+  </joo-hardware-key>
+</div>
+
+<div
+  class="strip-tool__panes"
+  [class.is-input]="pane() === 'input'"
+  [class.is-result]="pane() === 'result'"
+>
+  <div class="strip-tool__pane strip-tool__pane--input">
+    <div class="strip-tool__pane-head">
+      <span class="strip-tool__label">Paste here</span>
+      <span class="strip-tool__stats">
+        @if (source()) {
+          {{ source().length }} chars · ~{{ inputTokens() }} tokens
+        }
+      </span>
+      <joo-hardware-key size="sm" (press)="loadSample()">Sample</joo-hardware-key>
+    </div>
+    <textarea
+      class="strip-tool__text"
+      aria-label="Text to clean"
+      spellcheck="false"
+      [value]="source()"
+      (input)="onSource($event)"
+    ></textarea>
+  </div>
+
+  <div class="strip-tool__pane strip-tool__pane--result">
+    <div class="strip-tool__pane-head">
+      <span class="strip-tool__label">Result</span>
+      <span class="strip-tool__stats">
+        @if (source()) {
+          @if (detected()) {
+            detected as {{ detected() }} ·
+          }
+          readable ~{{ readableTokens() }} · minified ~{{ minifiedTokens() }} tokens ·
+          {{ savedPercent() }}% smaller
+        }
+      </span>
+      <span class="strip-tool__view">
+        <joo-hardware-key
+          size="sm"
+          [pressed]="view() === 'readable'"
+          (press)="view.set('readable')"
+        >
+          <joo-status-light
+            [color]="view() === 'readable' ? 'cyan' : 'off'"
+            [on]="view() === 'readable'"
+          />
+          Readable
+        </joo-hardware-key>
+        <joo-hardware-key
+          size="sm"
+          [pressed]="view() === 'minified'"
+          (press)="view.set('minified')"
+        >
+          <joo-status-light
+            [color]="view() === 'minified' ? 'cyan' : 'off'"
+            [on]="view() === 'minified'"
+          />
+          Minified
+        </joo-hardware-key>
+      </span>
+      <joo-hardware-key size="sm" [disabled]="!shown()" (press)="copyShown()">{{
+        flashLabel() || 'Copy'
+      }}</joo-hardware-key>
+      <joo-hardware-key size="sm" [disabled]="!minified()" (press)="copyMinified()"
+        >Copy minified</joo-hardware-key
+      >
+    </div>
+    <textarea
+      class="strip-tool__text"
+      aria-label="Cleaned result"
+      readonly
+      spellcheck="false"
+      [value]="shown()"
+    ></textarea>
+    @if (notes().length) {
+      <p class="strip-tool__notes">{{ notes().join(' · ') }}</p>
+    }
+  </div>
+</div>
