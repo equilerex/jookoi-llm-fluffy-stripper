@@ -46,9 +46,19 @@ describe('states', () => {
     expect(element<HTMLButtonElement>('copy').disabled).toBe(true);
     element('sample').click();
     await settled();
-    expect(element<HTMLSelectElement>('type').selectedOptions[0]!.textContent).toBe('Auto: Logs');
-    expect(outputText()).toContain('TypeError');
+    expect(element<HTMLSelectElement>('type').selectedOptions[0]!.textContent).toBe('Auto: HTML');
+    expect(outputText()).toContain('# Fluffy pancakes');
+    expect(outputText()).toContain('Write to <redacted:email>');
     expect(element('report').textContent).toContain('1 secret hidden');
+  });
+  it('the sample shows Markdown without changing the remembered output', async () => {
+    element('sample').click();
+    await settled();
+    await choose('levels', 'hard');
+    expect(element('outputs').querySelector<HTMLInputElement>(':checked')!.value).toBe('markdown');
+    await paste(HTML);
+    expect(element('outputs').querySelector<HTMLInputElement>(':checked')!.value).toBe('html');
+    expect(element('levels').querySelector<HTMLInputElement>(':checked')!.value).toBe('hard');
   });
   it('done: type, outputs, hint and report', async () => {
     await paste(HTML);

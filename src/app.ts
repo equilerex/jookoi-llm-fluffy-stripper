@@ -9,6 +9,7 @@ import {
   controlsFor,
   createSession,
   detect,
+  loadSample,
   resetFineTune,
   toRequest,
   type CleanResult,
@@ -24,22 +25,6 @@ const TYPING_DELAY_MS = 200;
 const WORKING_AFTER_MS = 300;
 /** Longer texts keep the browser busy, so "Cleaning..." is drawn before the work starts. */
 const LONG_TEXT = 300_000;
-
-const SAMPLE_LOG = `[HMR] connected
-[HMR] connected
-10:41:02 INFO  route changed to /orders
-Uncaught TypeError: Cannot read properties of undefined (reading 'name')
-    at UserCard (http://localhost:4200/src/user-card.ts:42:13)
-    at renderWithHooks (http://localhost:4200/node_modules/react-dom/index.js:100:1)
-10:41:03 INFO  request sent, Authorization: Bearer example-8f2k-example
-Failed to load resource: the server responded with a status of 404 ()
-Failed to load resource: the server responded with a status of 404 ()
-10:41:04 INFO  heartbeat
-10:41:05 INFO  heartbeat
-10:41:06 INFO  heartbeat
-10:41:07 INFO  heartbeat
-10:41:08 INFO  heartbeat
-`;
 
 const nextFrame = () => new Promise((resolve) => setTimeout(resolve, 30));
 
@@ -131,7 +116,11 @@ export function startApp(): void {
       if (current) change(resetFineTune(session, current));
     },
     loadSample() {
-      source.editor.set(SAMPLE_LOG);
+      const next = loadSample(session);
+      session = next; // before the editor reports the text, or it counts as a paste
+      source.editor.set(next.text);
+      detection = detect(next.text);
+      change(next);
       source.editor.focus();
     },
   });

@@ -94,7 +94,7 @@ function renderNode(node: Node, options: Options): Piece[] {
     if (!text.trim()) {
       const keep = KEEP_EMPTY.has(tag) || (attrs && KEEP_EMPTY_IF_ATTRS.has(tag));
       if (!keep) return [{ inline: true, text: text && ' ' }];
-      return [{ inline: true, text: open }];
+      return [{ inline: true, text: KEEP_EMPTY.has(tag) ? open : open + close }];
     }
     if (INLINE.has(tag)) return [{ inline: true, text: open + text + close }];
     return [{ inline: false, lines: [open + text.replace(/\s+/g, ' ').trim() + close] }];

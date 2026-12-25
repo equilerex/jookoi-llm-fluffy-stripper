@@ -8,6 +8,7 @@ import type {
   SourceSettings,
   SourceTypeId,
 } from './contract';
+import { SAMPLE_PAGE } from './sample';
 import { SOURCE_TYPES, sourceType } from './sources/registry';
 import type { SettingDefinition } from './sources/source-type';
 
@@ -35,6 +36,8 @@ export interface Session {
   readonly hideSecrets: boolean;
   readonly tokenLimit: number | null;
   readonly compact: boolean;
+  /** How the demo page is shown. Goes away with that text and is never remembered. */
+  readonly sampleChoice?: TypePreferences;
 }
 
 type ActiveType = Detection['source'];
@@ -109,8 +112,23 @@ export function isNewPaste(previous: string, next: string): boolean {
 export function changeText(session: Session, text: string): Session {
   const cleared = session.text.trim() !== '' && text.trim() === '';
   const reset = cleared || isNewPaste(session.text, text);
-  return { ...session, text, typeChoice: reset ? 'auto' : session.typeChoice };
+  if (!reset) return { ...session, text };
+  const { sampleChoice: _, ...rest } = session;
+  return { ...rest, text, typeChoice: 'auto' };
 }
+
+/** Shows the demo page as Markdown at Normal, without touching what is remembered for HTML. */
+export const loadSample = (session: Session): Session => ({
+  ...session,
+  text: SAMPLE_PAGE,
+  typeChoice: 'auto',
+  sampleChoice: { output: 'markdown', level: 'normal' },
+});
+
+const preferencesFor = (session: Session, type: SourceTypeId): TypePreferences => ({
+  ...session.preferences[type],
+  ...session.sampleChoice,
+});
 
 export const chooseType = (session: Session, typeChoice: Session['typeChoice']): Session => ({
   ...session,
@@ -122,7 +140,9 @@ function setPreference(session: Session, type: SourceTypeId, change: TypePrefere
     ...session.preferences,
     [type]: { ...session.preferences[type], ...change },
   };
-  return { ...session, preferences };
+  // An explicit choice replaces the demo's.
+  const sampleChoice = session.sampleChoice && { ...session.sampleChoice, ...change };
+  return { ...session, preferences, ...(sampleChoice ? { sampleChoice } : {}) };
 }
 
 export const chooseOutput = (session: Session, type: SourceTypeId, output: OutputId): Session =>
@@ -200,10 +220,10 @@ export function controlsFor(session: Session, detection: Detection): Controls {
   }
 
   const definition = sourceType(type);
-  const preferences = session.preferences[type];
-  const output = resolveOutput(definition, session.text, preferences?.output);
+  const preferences = preferencesFor(session, type);
+  const output = resolveOutput(definition, session.text, preferences.output);
   const outputs = availableOutputs(definition, session.text);
-  const level = preferences?.level ?? DEFAULT_LEVEL;
+  const level = preferences.level ?? DEFAULT_LEVEL;
   const settings = definition.settings
     .filter((setting) => setting.outputs?.includes(output.id) ?? true)
     .map((setting) => ({
@@ -235,7 +255,7 @@ export function controlsFor(session: Session, detection: Detection): Controls {
 
 export function toRequest(session: Session, detection: Detection): CleanRequest {
   const type = activeType(session, detection);
-  const preferences = type === 'mixed' ? undefined : session.preferences[type];
+  const preferences = type === 'mixed' ? undefined : preferencesFor(session, type);
   return {
     text: session.text,
     source: session.typeChoice,

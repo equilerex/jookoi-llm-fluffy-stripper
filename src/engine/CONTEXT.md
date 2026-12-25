@@ -9,6 +9,8 @@ Framework-free TypeScript. Text in, shorter text out. It imports nothing from th
 - Levels: Light removes only noise and keeps every word. Normal collapses repeats and leaves a marker with a count. Hard also drops less important content.
 - Every removal is counted under a singular noun ("blank line"), `wording.ts` makes the plural.
 - HTML needs `DOMParser`, so `clean()` runs in a browser or jsdom. Importing the engine does not need a DOM, and prerendering relies on that.
+- Hidden secrets become `<redacted:kind>` before cleaning. A cleaner that parses markup has to escape that marker first, or the parser drops it as a tag.
+- The demo page is in `sample.ts`. `loadSample` shows it as Markdown without changing what is remembered for HTML.
 - The only network calls are the unpackers in `tools/deobfuscate.ts`. An output that uses them sets `needsNetwork`.
 
 ## Add a source type

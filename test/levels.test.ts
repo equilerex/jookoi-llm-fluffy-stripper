@@ -179,6 +179,13 @@ describe('what Normal keeps', () => {
     expect(text).toMatch(/^ERROR db timeout.*\(×3\)$/m);
     expect(text).toMatch(/stripped: \d+ other lines/);
   });
+  it('HTML keeps the marker of a hidden secret and closes empty links', async () => {
+    const page =
+      '<main><p>Write to me@shop.example</p><p><a href="/"><svg></svg></a> Home</p></main>';
+    const { text } = await done(page, { hideSecrets: true });
+    expect(text).toContain('Write to <redacted:email>');
+    expect(text).toContain('<a href="/"></a>');
+  });
   it('log times are not read as file and line', async () => {
     const log = [
       '[HMR] connected',

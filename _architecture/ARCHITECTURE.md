@@ -1,6 +1,6 @@
 # Architecture
 
-Fluff Stripper shortens pasted text for an LLM. Everything runs in the browser. `npm run build` writes one self-contained `dist/index.html`, which is committed so it can be opened without a build.
+Fluff Stripper shortens pasted text for an LLM. Everything runs in the browser. `npm run build` writes one self-contained `dist/index.html`, which is committed so it can be opened without a build. A push to `main` tests, builds and publishes it to GitHub Pages (`.github/workflows/pages.yml`). The README screenshots show the demo page, retake them when the UI changes.
 
 | Part | Job |
 |---|---|

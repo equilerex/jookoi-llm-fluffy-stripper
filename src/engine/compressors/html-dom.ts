@@ -55,7 +55,9 @@ function createMarker(el: Element, text: string): Element {
 }
 
 function parse(text: string): { doc: Document; root: Element } {
-  const doc = new DOMParser().parseFromString(text, 'text/html');
+  // `<redacted:email>` stands for a hidden secret. Unescaped, the parser reads it as a tag.
+  const readable = text.replace(/<(redacted:[\w-]+)>/g, '&lt;$1&gt;');
+  const doc = new DOMParser().parseFromString(readable, 'text/html');
   // Outside a table the parser throws away `<tr>` and `<td>`. A template keeps them.
   if (/^(?:\s|<!--[\s\S]*?-->)*<(?:tr|td|th|tbody|thead|tfoot|caption)\b/i.test(text)) {
     const template = doc.createElement('template');
