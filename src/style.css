@@ -1,41 +1,45 @@
-:root {
-  color-scheme: light dark;
-  --bg: #f4f5f7;
-  --panel: #fff;
-  --text: #1b1f24;
-  --muted: #596273;
-  --line: #d0d5dd;
-  --control: #7b8494;
-  --accent: #1d4ed8;
-  --on-accent: #fff;
-  --soft: #e8eefc;
-  --good: #166534;
-  --notice: #7a4a00;
-  --notice-bg: #fff4db;
-  --removed: #fde4e4;
-  --removed-strong: #f7b9b9;
-  --added: #e2f5e7;
-  --added-strong: #aee0bc;
+/* The JooKoi look, dark only. Values come from the frontpage's design-tokens.css. */
+@font-face {
+  font-family: 'Chakra Petch';
+  font-weight: 600;
+  src: url('./fonts/chakra-petch-600.woff2') format('woff2');
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1216;
-    --panel: #171b21;
-    --text: #e6e8eb;
-    --muted: #9aa4b2;
-    --line: #333b46;
-    --control: #6b7685;
-    --accent: #7aa7ff;
-    --on-accent: #0b1220;
-    --soft: #1d2a44;
-    --good: #4ade80;
-    --notice: #fcd34d;
-    --notice-bg: #3a2c0c;
-    --removed: #3d1f23;
-    --removed-strong: #7a2f37;
-    --added: #17331f;
-    --added-strong: #23603a;
-  }
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: italic;
+  font-weight: 700;
+  src: url('./fonts/chakra-petch-700-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 400;
+  src: url('./fonts/jetbrains-mono-400.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #07060d;
+  --panel: #110f1e;
+  --inset: #07060d;
+  --text: #eceaf7;
+  --muted: #9a94bd;
+  --line: #2e2a4a;
+  --control: #6d6699;
+  --accent: #8af7ff;
+  --neon: #3df2ff;
+  --hot: #ff3ea5;
+  --on-accent: #07060d;
+  --soft: #221f38;
+  --key: linear-gradient(180deg, #2e2a4a, #221f38);
+  --good: #5cffa8;
+  --notice: #ffcb7a;
+  --notice-bg: #2b2016;
+  --removed: #351426;
+  --removed-strong: #7d2450;
+  --added: #10302a;
+  --added-strong: #1c5f4a;
+  --display: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', Consolas, Monaco, monospace;
 }
 
 * {
@@ -44,24 +48,73 @@
 [hidden] {
   display: none !important;
 }
+html {
+  background: var(--bg);
+}
 body {
   margin: 0;
-  background: var(--bg);
   color: var(--text);
   font:
-    15px/1.45 system-ui,
+    15px/1.45 Inter,
+    'Segoe UI',
+    system-ui,
     sans-serif;
+}
+/* Horizon glow and a neon floor, as on the frontpage. Decoration only. */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+body::before {
+  inset: 0;
+  background:
+    radial-gradient(60% 45% at 50% 100%, rgb(255 62 165 / 20%), transparent 70%),
+    radial-gradient(40% 40% at 85% 0%, rgb(61 242 255 / 9%), transparent 70%);
+}
+body::after {
+  inset: auto -50% -10vh;
+  height: 55vh;
+  background:
+    linear-gradient(rgb(61 242 255 / 30%) 1px, transparent 1px) 0 0 / 100% 48px,
+    linear-gradient(90deg, rgb(61 242 255 / 30%) 1px, transparent 1px) 50% 0 / 64px 100%;
+  transform: perspective(420px) rotateX(62deg);
+  transform-origin: 50% 0;
+  mask-image: linear-gradient(180deg, transparent, #000 45%);
+  opacity: 0.45;
 }
 h1,
 h2,
 p {
   margin: 0;
 }
+h1,
+h2,
+.name,
+button,
+select,
+.segments {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
 h1 {
-  font-size: 18px;
+  font-size: 22px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-shadow: 0 0 14px rgb(255 62 165 / 70%);
+}
+h1 b {
+  font-style: italic;
+  font-weight: 700;
 }
 h2 {
-  font-size: 15px;
+  font-size: 16px;
+}
+a {
+  color: var(--accent);
 }
 .muted {
   color: var(--muted);
@@ -69,7 +122,6 @@ h2 {
 }
 .name {
   font-size: 13px;
-  font-weight: 600;
 }
 
 /* Layout: both panels fill the window, the editors scroll. */
@@ -88,6 +140,9 @@ h2 {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 2px 14px;
+}
+.credit {
+  margin-left: auto;
 }
 .panels {
   flex: 1;
@@ -125,6 +180,7 @@ h2 {
   flex: 1;
   min-height: 0;
   overflow: hidden;
+  background: var(--inset);
 }
 .editor:focus-within {
   outline: 2px solid var(--accent);
@@ -143,20 +199,43 @@ input[type='text'],
 input[type='number'] {
   min-height: 36px;
   padding: 4px 11px;
-  font: inherit;
+  font-size: 14px;
   color: inherit;
-  background: var(--panel);
+  background: var(--inset);
   border: 1px solid var(--control);
-  border-radius: 7px;
+  border-radius: 8px;
+}
+input[type='text'],
+input[type='number'] {
+  font-family: inherit;
+}
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 select {
   max-width: 100%;
+  background: #221f38;
 }
+/* Raised keys that go down when pressed. */
 button {
+  background: var(--key);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 22%),
+    0 3px 0 #000;
   cursor: pointer;
 }
+button:not(.link) {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 button:hover:not(:disabled) {
-  background: var(--soft);
+  filter: brightness(1.2);
+}
+button:active:not(:disabled, .link) {
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 35%);
 }
 button:disabled {
   opacity: 0.5;
@@ -164,14 +243,13 @@ button:disabled {
 }
 button.primary {
   min-width: 84px;
-  background: var(--accent);
-  border-color: var(--accent);
+  background: linear-gradient(180deg, var(--accent), var(--neon));
+  border-color: #0e8c99;
   color: var(--on-accent);
-  font-weight: 600;
-}
-button.primary:hover:not(:disabled) {
-  background: var(--accent);
-  filter: brightness(1.1);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 40%),
+    0 3px 0 #0e8c99,
+    0 0 18px rgb(61 242 255 / 40%);
 }
 button.link {
   min-height: 0;
@@ -179,7 +257,10 @@ button.link {
   border: 0;
   border-radius: 3px;
   background: none;
+  box-shadow: none;
   color: var(--accent);
+  font: inherit;
+  letter-spacing: normal;
   text-decoration: underline;
   justify-self: start;
 }
@@ -198,7 +279,7 @@ input[type='checkbox'] {
   width: 17px;
   height: 17px;
   margin: 0;
-  accent-color: var(--accent);
+  accent-color: var(--neon);
 }
 input[type='number'] {
   width: 110px;
@@ -227,21 +308,25 @@ input[type='number'] {
 .segments {
   display: inline-flex;
   flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  background: var(--inset);
   border: 1px solid var(--control);
-  border-radius: 7px;
-  overflow: clip;
+  border-radius: 11px;
 }
 .segments label {
   position: relative;
-  padding: 6px 13px;
-  border-right: 1px solid var(--line);
+  padding: 4px 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
 }
-.segments label:last-child {
-  border-right: 0;
-}
 .segments label:hover {
-  background: var(--soft);
+  color: var(--text);
 }
 .segments input {
   position: absolute;
@@ -251,14 +336,16 @@ input[type='number'] {
   cursor: pointer;
 }
 .segments label:has(:checked) {
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
+  background: var(--key);
+  border-color: var(--control);
+  color: var(--accent);
+  box-shadow:
+    inset 0 -3px 0 var(--neon),
+    0 0 12px rgb(61 242 255 / 35%);
 }
 .segments label:has(:focus-visible) {
-  outline: 3px solid var(--accent);
-  outline-offset: -3px;
-  box-shadow: inset 0 0 0 5px var(--panel);
+  outline: 3px solid var(--hot);
+  outline-offset: 1px;
 }
 .fine-tune summary {
   width: fit-content;
@@ -339,6 +426,9 @@ input[type='number'] {
   .app {
     height: auto;
     padding: 12px;
+  }
+  .credit {
+    margin-left: 0;
   }
   .panels {
     grid-template-columns: minmax(0, 1fr);

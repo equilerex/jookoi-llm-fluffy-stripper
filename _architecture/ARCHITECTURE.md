@@ -1,6 +1,6 @@
 # Architecture
 
-Fluff Stripper shortens pasted text for an LLM. Everything runs in the browser. `npm run build` writes one self-contained `dist/index.html`, which is committed so it can be opened without a build. A push to `main` tests, builds and publishes it to GitHub Pages (`.github/workflows/pages.yml`). The README screenshots show the demo page, retake them when the UI changes.
+Fluff Stripper shortens pasted text for an LLM. Everything runs in the browser. `npm run build` writes one self-contained `dist/index.html`, which is committed so it can be opened without a build. A push to `main` tests, builds and publishes it to GitHub Pages (`.github/workflows/pages.yml`). The README screenshot shows the demo page, retake it when the UI changes. The look is dark only and follows the JooKoi frontpage: colours in `src/style.css` copy its design tokens, fonts in `src/fonts/` (Chakra Petch, JetBrains Mono, both SIL OFL) are built into the page.
 
 | Part | Job |
 |---|---|

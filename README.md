@@ -5,22 +5,22 @@
 **Paste something long. Copy the part an LLM needs.**<br>
 Web pages, logs, test runs, JSON and code, cut down in your browser.
 
-[![Runs in the browser](https://img.shields.io/badge/runs%20in-the%20browser-6366F1)](#privacy)
-[![Uploads: none](https://img.shields.io/badge/uploads-none-6366F1)](#privacy)
-[![Status: early](https://img.shields.io/badge/status-early-EC4899)](#good-to-know)
+[![Runs in the browser](https://img.shields.io/badge/runs%20in-the%20browser-3DF2FF)](#privacy)
+[![Uploads: none](https://img.shields.io/badge/uploads-none-3DF2FF)](#privacy)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-3DF2FF)](LICENSE)
+[![Status: early](https://img.shields.io/badge/status-early-FF3EA5)](#good-to-know)
+
+© 2026 Joosep Kõivistik · [MIT](LICENSE) · [GitHub](https://github.com/equilerex/jookoi-llm-fluffy-stripper)
 
 [What it cleans](#what-it-cleans) · [How much it cuts](#how-much-it-cuts) · [Privacy](#privacy) · [Run it yourself](#run-it-yourself)
 
 <br>
 
 <a href="https://equilerex.github.io/jookoi-llm-fluffy-stripper/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshot-dark.png">
-    <img src=".github/assets/screenshot-light.png" alt="A recipe web page as HTML on the left, about 878 tokens. The same recipe as clean Markdown on the right, about 159 tokens, 82% smaller" width="100%">
-  </picture>
+  <img src=".github/assets/screenshot.png" alt="A recipe web page as HTML on the left, about 878 tokens. The same recipe as clean Markdown on the right, about 159 tokens, 82% smaller" width="100%">
 </a>
 
-<a href="https://equilerex.github.io/jookoi-llm-fluffy-stripper/"><img src="https://img.shields.io/badge/%E2%96%B6%20OPEN%20THE%20APP-6366F1?style=for-the-badge" alt="Open the app" height="56"></a>
+<a href="https://equilerex.github.io/jookoi-llm-fluffy-stripper/"><img src="https://img.shields.io/badge/%E2%96%B6%20OPEN%20THE%20APP-FF3EA5?style=for-the-badge" alt="Open the app" height="56"></a>
 
 <sub>A recipe page in, the recipe out. Click <b>Try a sample page</b> in the app to see this one.</sub>
 

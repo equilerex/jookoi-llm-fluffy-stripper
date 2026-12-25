@@ -1,23 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-label="Fluff Stripper: paste the mess, get the point">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6366F1"/>
-      <stop offset="1" stop-color="#EC4899"/>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.45" stop-color="#e6e9f2"/>
+      <stop offset="0.6" stop-color="#9a94bd"/>
+      <stop offset="0.7" stop-color="#e6e9f2"/>
+      <stop offset="1" stop-color="#ffffff"/>
     </linearGradient>
+    <radialGradient id="horizon" cx="0.5" cy="1" r="0.7">
+      <stop offset="0" stop-color="#ff3ea5" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ff3ea5" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="card"><rect width="1200" height="280" rx="24"/></clipPath>
+    <filter id="blur" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
   </defs>
   <style>
-    .title { font: 800 76px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #fff; }
-    .tag   { font: 400 28px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #ffffffd9; }
-    .noise { fill: #ffffff2e; }
-    .keep  { fill: #ffffff; }
+    .title { font: 800 76px system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 1px; }
+    .tag   { font: 400 28px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #8af7ff; }
+    .noise { fill: #423d63; }
+    .keep  { fill: #3df2ff; }
     .glow  { animation: pulse 7s ease-in-out infinite; }
     @keyframes pulse { 50% { opacity: .5; } }
     @media (prefers-reduced-motion: reduce) { .glow { animation: none; } }
   </style>
-  <rect width="1200" height="280" rx="24" fill="url(#bg)"/>
-  <circle class="glow" cx="1080" cy="40" r="170" fill="#ffffff1a"/>
+  <g clip-path="url(#card)">
+    <rect width="1200" height="280" fill="#07060d"/>
+    <rect class="glow" width="1200" height="280" fill="url(#horizon)"/>
+    <g stroke="#3df2ff" stroke-opacity="0.22"><path d="M264 190L-1200 280"/><path d="M292 190L-1050 280"/><path d="M320 190L-900 280"/><path d="M348 190L-750 280"/><path d="M376 190L-600 280"/><path d="M404 190L-450 280"/><path d="M432 190L-300 280"/><path d="M460 190L-150 280"/><path d="M488 190L0 280"/><path d="M516 190L150 280"/><path d="M544 190L300 280"/><path d="M572 190L450 280"/><path d="M600 190L600 280"/><path d="M628 190L750 280"/><path d="M656 190L900 280"/><path d="M684 190L1050 280"/><path d="M712 190L1200 280"/><path d="M740 190L1350 280"/><path d="M768 190L1500 280"/><path d="M796 190L1650 280"/><path d="M824 190L1800 280"/><path d="M852 190L1950 280"/><path d="M880 190L2100 280"/><path d="M908 190L2250 280"/><path d="M936 190L2400 280"/><path d="M0 190H1200"/><path d="M0 200H1200"/><path d="M0 216H1200"/><path d="M0 240H1200"/><path d="M0 274H1200"/></g>
+  </g>
 
-  <text x="64" y="132" class="title">Fluff Stripper</text>
+  <text x="64" y="132" class="title" fill="#ff3ea5" opacity="0.8" filter="url(#blur)">Fluff Stripper</text>
+  <text x="64" y="132" class="title" fill="url(#chrome)">Fluff Stripper</text>
   <text x="68" y="186" class="tag">Paste the mess. Get the point.</text>
 
   <!-- a wall of noisy lines, with the few that matter kept bright -->

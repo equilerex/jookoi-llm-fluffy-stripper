@@ -7,7 +7,8 @@ export const pageTheme: Extension = EditorView.theme({
   '&': { backgroundColor: 'transparent', color: 'var(--text)', height: '100%' },
   '.cm-content': {
     caretColor: 'var(--text)',
-    fontFamily: 'ui-monospace, Consolas, monospace',
+    fontFamily: 'var(--mono)',
+    fontVariantLigatures: 'none', // shows the exact characters
     fontSize: '13px',
   },
   '.cm-gutters': { backgroundColor: 'transparent', color: 'var(--muted)', border: 'none' },
